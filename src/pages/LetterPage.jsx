@@ -43,7 +43,7 @@ export default function LetterPage() {
         </div>
 
         <div className="w-full max-w-2xl">
-          <div className="backdrop-blur-xl bg-white/40 border border-white/60 rounded-3xl p-8 md:p-12 shadow-2xl mb-8 animate-fade-in">
+          <div className="backdrop-blur-xl bg-white/40 border border-white/60 rounded-3xl p-8 md:p-12 shadow-2xl mb-8 animate-fade-in h-100 overflow-y-scroll">
             <div
               id="letter-text"
               className="text-gray-700 leading-relaxed font-light text-lg space-y-6 min-h-48"

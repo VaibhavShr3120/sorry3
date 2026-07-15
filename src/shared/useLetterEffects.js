@@ -22,7 +22,9 @@ function initTypewriter() {
 
   let charIndex = 0
   let isTyping = true
-  const speed = 30
+
+  // ⚡ Very fast typing speed (lower = faster)
+  const speed = 5
 
   function showEmotionalCard() {
     if (emotionalCard) {
@@ -33,34 +35,40 @@ function initTypewriter() {
   }
 
   function typeCharacter() {
-    if (charIndex < fullText.length && isTyping) {
-      const char = fullText[charIndex]
+    if (!isTyping) return
+
+    if (charIndex < fullText.length) {
+      const char = fullText.charAt(charIndex)
+
       letterText.innerHTML = fullText.substring(0, charIndex + 1)
+      charIndex++
+
+      // Tiny pauses for punctuation
+      let delay = speed
 
       if (char === ',') {
-        charIndex++
-        setTimeout(typeCharacter, speed + 100)
-        return
-      }
-      if (char === '.') {
-        charIndex++
-        setTimeout(typeCharacter, speed + 300)
-        return
+        delay = 20
+      } else if (char === '.') {
+        delay = 40
+      } else if (char === '\n') {
+        delay = 10
       }
 
-      charIndex++
-      setTimeout(typeCharacter, speed)
+      setTimeout(typeCharacter, delay)
       return
     }
 
-    if (charIndex >= fullText.length && isTyping) {
-      isTyping = false
-      if (typingCursor) typingCursor.style.display = 'none'
-      showEmotionalCard()
+    isTyping = false
+
+    if (typingCursor) {
+      typingCursor.style.display = 'none'
     }
+
+    showEmotionalCard()
   }
 
-  setTimeout(typeCharacter, 500)
+  // Start almost immediately
+  setTimeout(typeCharacter, 100)
 }
 
 function initCursorSparkles() {
@@ -68,35 +76,43 @@ function initCursorSparkles() {
   if (!sparklesContainer) return
 
   function onMove(e) {
-    if (Math.random() > 0.8) createSparkle(e.clientX, e.clientY)
+    if (Math.random() > 0.8) {
+      createSparkle(e.clientX, e.clientY)
+    }
   }
 
   function createSparkle(x, y) {
     const sparkle = document.createElement('div')
-    sparkle.style.left = x + 'px'
-    sparkle.style.top = y + 'px'
+
     sparkle.style.position = 'fixed'
+    sparkle.style.left = `${x}px`
+    sparkle.style.top = `${y}px`
     sparkle.style.pointerEvents = 'none'
     sparkle.style.zIndex = '9999'
-    sparkle.textContent = '✨'
     sparkle.style.fontSize = '12px'
     sparkle.style.opacity = '1'
 
     const sparkles = ['✨', '💫', '⭐']
-    sparkle.textContent = sparkles[Math.floor(Math.random() * sparkles.length)]
+    sparkle.textContent =
+      sparkles[Math.floor(Math.random() * sparkles.length)]
 
     sparklesContainer.appendChild(sparkle)
 
     const tx = (Math.random() - 0.5) * 100
     const ty = (Math.random() - 0.5) * 100
 
-    sparkle.style.setProperty('--tx', tx + 'px')
-    sparkle.style.setProperty('--ty', ty + 'px')
+    sparkle.style.setProperty('--tx', `${tx}px`)
+    sparkle.style.setProperty('--ty', `${ty}px`)
     sparkle.style.animation = 'sparkle 0.8s ease-out forwards'
 
-    setTimeout(() => sparkle.remove(), 800)
+    setTimeout(() => {
+      sparkle.remove()
+    }, 800)
   }
 
   document.addEventListener('mousemove', onMove)
-  return () => document.removeEventListener('mousemove', onMove)
+
+  return () => {
+    document.removeEventListener('mousemove', onMove)
+  }
 }
