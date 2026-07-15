@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+/* Keep existing vibe; Tailwind CDN is not used in React build. */
+
+html, body { height: 100%; }
+body { margin: 0; }
